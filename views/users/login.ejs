@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wanderlust – Log In</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <nav class="navbar wl-navbar">
+    <div class="container">
+      <a class="navbar-brand wl-brand" href="/listings">🌍 Wanderlust</a>
+      <div class="ms-auto d-flex gap-2">
+        <a href="/signup" class="btn btn-outline-light btn-sm">Sign up</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5" style="max-width:460px;">
+
+    <div class="wl-auth-card">
+      <div class="text-center mb-4">
+        <span style="font-size:2.2rem;">🌍</span>
+        <h4 class="fw-bold mt-2 mb-0">Welcome back</h4>
+        <p class="text-muted small mt-1">Log in to manage your listings and reviews.</p>
+      </div>
+
+      <% if (success && success.length > 0) { %>
+        <div class="alert alert-success alert-dismissible fade show py-2 small">
+          ✅ <%= success %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% } %>
+      <% if (error && error.length > 0) { %>
+        <div class="alert alert-danger alert-dismissible fade show py-2 small">
+          ⚠️ <%= error %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/login" novalidate class="needs-validation">
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Username <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            name="username"
+            class="form-control"
+            placeholder="Your username"
+            autocomplete="username"
+            required
+          />
+          <div class="invalid-feedback">Please enter your username.</div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Password <span class="text-danger">*</span></label>
+          <input
+            type="password"
+            name="password"
+            class="form-control"
+            placeholder="Your password"
+            autocomplete="current-password"
+            required
+          />
+          <div class="invalid-feedback">Please enter your password.</div>
+        </div>
+
+        <button type="submit" class="btn wl-btn-primary w-100 mb-3">Log In</button>
+
+        <p class="text-center text-muted small mb-0">
+          Don't have an account? <a href="/signup" style="color:#ff385c;">Sign up</a>
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="wl-footer mt-5">
+    <div class="container text-center">
+      <span>Mandeep Sharma &nbsp;|&nbsp; &copy; 2025 Wanderlust. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (() => {
+      document.querySelectorAll('.needs-validation').forEach(form => {
+        form.addEventListener('submit', e => {
+          if (!form.checkValidity()) { e.preventDefault(); e.stopPropagation(); }
+          form.classList.add('was-validated');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
